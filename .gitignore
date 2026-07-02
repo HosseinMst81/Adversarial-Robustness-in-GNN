@@ -1,0 +1,26 @@
+echo "# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+pyg_env/
+venv/
+env/
+
+# Data (Cora & Citeseer are auto-downloaded here, are heavy)
+data/
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+*.ipynb
+
+# OS garbage
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+" > .gitignore
