@@ -27,13 +27,23 @@ def main():
     
     # 4. Training Loop
     print("Starting Baseline Training on Cora...")
+    best_val_auc = 0.0  # for track best value of AUC
+    
     for epoch in range(1, 101):
         loss = train_one_epoch(model, optimizer, train_data, device)
         
         if epoch % 10 == 0:
             val_auc, val_ap = evaluate_model(model, val_data, device)
             print(f"Epoch {epoch:03d} | Loss: {loss:.4f} | Val AUC: {val_auc:.4f} | Val AP: {val_ap:.4f}")
-    
+            
+            # save model on best value as best_model
+            if val_auc > best_val_auc:
+                best_val_auc = val_auc
+                model_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'models')
+                os.makedirs(model_dir, exist_ok=True)
+                torch.save(model.state_dict(), os.path.join(model_dir, 'best_model.pt'))
+                print(f"   >>> Best model saved with Val AUC: {val_auc:.4f}")
+        
     # 5. Final Evaluation on Test Set
     test_auc, test_ap = evaluate_model(model, test_data, device)
     print("-" * 30)
