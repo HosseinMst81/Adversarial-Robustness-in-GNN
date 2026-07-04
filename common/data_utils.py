@@ -66,9 +66,8 @@ def get_link_data(name='Cora', root='./data'):
 
     # Patch the datasets to ensure they have edge_label_index and edge_label.
     # This is idempotent: if they already have it, nothing changes.
-    num_nodes = data.num_nodes
-    train_data = _ensure_edge_labels(train_data, num_nodes)
-    val_data = _ensure_edge_labels(val_data, num_nodes)
-    test_data = _ensure_edge_labels(test_data, num_nodes)
+    train_data = _ensure_edge_labels(train_data, data.num_nodes)
+    val_data = _ensure_edge_labels(val_data, data.num_nodes)
+    test_data = _ensure_edge_labels(test_data, data.num_nodes)
 
     return dataset, (train_data, val_data, test_data)
