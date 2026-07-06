@@ -1,0 +1,14 @@
+\begin{table}[h]
+\centering
+\caption{Defense Evaluation Results}
+\begin{tabular}{l|cc|cc|c}
+\hline
+\textbf{Model} & \textbf{Clean AUC} & \textbf{Attacked AUC} & \textbf{ASR (\%)} & \textbf{Clean Drop (\%)} & \textbf{Status} \\
+\hline
+Baseline & 0.9700 & 0.9528 & 1.77 & 0.00 & \checkmark \\
+GNN-Guard & 0.9550 & 0.9465 & 0.89 & 1.54 & \checkmark \\
+Adv-Training & 0.9671 & 0.9592 & 0.81 & 0.30 & \checkmark \\
+\hline
+\end{tabular}
+\label{tab:defense_results}
+\end{table}

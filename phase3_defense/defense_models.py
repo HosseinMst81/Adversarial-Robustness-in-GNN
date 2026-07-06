@@ -16,14 +16,21 @@ class GNNGuardConv(MessagePassing):
         """
         return F.cosine_similarity(x_src, x_dst, dim=-1)
 
+    
     def compute_edge_weight(self, similarity):
         """
         TODO 2: Assign weights based on threshold.
         Adversarial edges usually connect dissimilar nodes.
         """
         # Applying threshold: similarity if > threshold, else 0
+        # ==== Method one ===
         weights = torch.where(similarity > self.threshold, similarity, torch.zeros_like(similarity))
         return weights
+        # ==== Method two ===
+        # edge_weight = torch.clamp(similarity / self.threshold, min=0.0, max=1.0)
+        # return edge_weight
+        
+        
 
     def forward(self, x, edge_index):
         row, col = edge_index

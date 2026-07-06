@@ -14,7 +14,7 @@ from phase3_defense.defense_models import GNNGuardModel
 from phase3_defense.adversarial_trainer import adversarial_training_step
 from phase2_attack.attack import random_attack, greedy_attack, evaluate_attack
 
-TEST_MODE = True # Just for test : very quick
+TEST_MODE = False # Just for test : very quick
 
 def main(dataset_name='Cora', test_mode=TEST_MODE):
     """
@@ -34,8 +34,8 @@ def main(dataset_name='Cora', test_mode=TEST_MODE):
     print(f"[*] Attack Budget: {budget} edges ({budget/train_data.edge_index.size(1):.2%})")
      
     if test_mode:
-        epochs = 3                     
-        attack_budget = min(5, budget) 
+        epochs = 10                     
+        attack_budget = min(10, budget) 
         num_candidates = 5             
     else:
         epochs = 100
@@ -48,7 +48,7 @@ def main(dataset_name='Cora', test_mode=TEST_MODE):
     # --- Setup Models ---
     models_config = {
         "Baseline": LinkPredGNN(dataset.num_features, 128, 64).to(device),
-        "GNN-Guard": GNNGuardModel(dataset.num_features, 128, 64, threshold=0.1).to(device),
+        "GNN-Guard": GNNGuardModel(dataset.num_features, 128, 64, threshold=0.08).to(device),
         "Adv-Training": LinkPredGNN(dataset.num_features, 128, 64).to(device)
     }
     
@@ -69,8 +69,8 @@ def main(dataset_name='Cora', test_mode=TEST_MODE):
                 loss = adversarial_training_step(
                     model, optimizer, train_data, 
                     attack_fn=random_attack, 
-                    adv_budget=min(20, budget),  # Small budget for training
-                    adv_weight=0.5
+                    adv_budget=min(50, budget),  # Changed from 20 to 50 to improve
+                    adv_weight=0.7
                 )
             else:
                 # Standard training
