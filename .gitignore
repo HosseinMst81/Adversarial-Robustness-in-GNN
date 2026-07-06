@@ -12,9 +12,13 @@ env/
 # Data (Cora & Citeseer are auto-downloaded here, are heavy)
 data/
 
+# Models (heavy)
+*.pt
+*.pth
+models/
+
 # Jupyter Notebooks checkpoints
 .ipynb_checkpoints/
-*.ipynb
 
 # OS garbage
 .DS_Store
