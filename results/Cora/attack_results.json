@@ -1,0 +1,22 @@
+{
+  "dataset": "Cora",
+  "budget": 448,
+  "random_attack": {
+    "auc_clean": 0.9740352550046406,
+    "ap_clean": 0.9698644871338652,
+    "auc_attacked": 0.971390861625427,
+    "ap_attacked": 0.9674385167275005,
+    "asr": 0.0027148846672916667
+  },
+  "greedy_attack": {
+    "auc_clean": 0.9740352550046406,
+    "ap_clean": 0.9698644871338652,
+    "auc_attacked": 0.9519101120011468,
+    "ap_attacked": 0.9535115098667661,
+    "asr": 0.02271493037835511
+  },
+  "unnoticeability": {
+    "kl_divergence": 0.013390996493399143,
+    "avg_degree_change_pct": 4.714791104197502
+  }
+}

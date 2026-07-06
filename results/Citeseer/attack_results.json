@@ -1,0 +1,22 @@
+{
+  "dataset": "Citeseer",
+  "budget": 387,
+  "random_attack": {
+    "auc_clean": 0.9759568861265162,
+    "ap_clean": 0.9698372134896739,
+    "auc_attacked": 0.9731279261649209,
+    "ap_attacked": 0.9671169041627123,
+    "asr": 0.0028986525960415645
+  },
+  "greedy_attack": {
+    "auc_clean": 0.9759568861265162,
+    "ap_clean": 0.9698372134896739,
+    "auc_attacked": 0.9573425646047707,
+    "ap_attacked": 0.9563918808746277,
+    "asr": 0.01907289326644747
+  },
+  "unnoticeability": {
+    "kl_divergence": 0.004309402778744698,
+    "avg_degree_change_pct": 4.722971096634865
+  }
+}
